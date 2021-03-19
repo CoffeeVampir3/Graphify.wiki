@@ -20,4 +20,4 @@ And you will also need to register the view to the thing you're making a custom 
     }
 ```
 
-Node Views are visual elements, this element simply gets added to the node view's extension container.
+Node Views are visual elements, this element simply gets added to the node view's extension container. The serialized object is a serialized object wrapped for our `RuntimeNode`. You can access any of the nodes serialized properties and bind them or, ya know, whatever floats your boat.
