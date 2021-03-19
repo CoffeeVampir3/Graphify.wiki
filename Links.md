@@ -38,9 +38,41 @@ That's actually quite verbose, there's in fact a shorthand to get the first link
 
 In fact, ValuePort's have the following shorthands to get value's out of the first link:
 ```cs
-public T FirstValue();
-public RuntimeNode FirstNode();
-public Link FirstLink();
+    public T FirstValue();
+    public RuntimeNode FirstNode();
+    public Link FirstLink();
 ```
 
 These are all shorthands to get the value, node, or link from the first link. This is very handy for single connection ports, best practice is to avoid using these shorthands if your ports can connect to multiple ports.
+
+## Very Technical Details for Power Users
+
+Links are virtualized at runtime, when you create a new Virtual Graph using the Graph Controller `CreateVirtualGraph` the Graph Controller automatically creates a virtualized set of links. These links are indexed using the same index provided to the Virtual Graph when it was created, which you can find using `VirtualGraph.virtualId`. When you call something `Link.TryGetValue<T>` there's some magic going on related to the VirtualGraph id:
+
+```cs
+    return valuePort.virtualizedMutablePortValues.TryGetValue(ValuePort.CurrentGraphIndex, out value);
+```
+
+This is the code that actually returns the value of a link, you can see it's using a dictionary lookup into what is the current Virtual Graph ID index. That index is set when a node starts being evaluated:
+```cs
+    public RuntimeNode Evaluate(int graphIndex)
+    {
+        //Make sure we're looking up the right graph index when we lookup our port values.
+        ValuePort.CurrentGraphIndex = graphIndex;
+        return OnEvaluate();
+    }
+```
+
+This all happens magically, under the hood, but it's important to know for particular features, for example, what if I want to reset the value of a link? Well, it's easy, you call `Reset` on the link.
+
+```cs
+   Reset(int graphId);
+```
+
+And, we see that there's no magic call for this. This is to prevent users having something unexpected happen when Reset is called, if you're calling from the context of a node being evaluated, it's safe to call
+
+```cs
+   Reset(ValuePort.CurrentGraphIndex);
+```
+
+To reset the value of the link, outside the context of a node you absolutely must provide the VirtualGraph's virtualId into reset or you will doom the universe.
