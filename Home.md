@@ -5,3 +5,5 @@ Welcome to Graphify! In this wiki you will find all the accompanying documentati
 [Runtime Nodes](https://github.com/CoffeeVampir3/Graphify/wiki/Runtime-Nodes)
 
 [Value Ports](https://github.com/CoffeeVampir3/Graphify/wiki/Value-Ports)
+
+[Root Node](https://github.com/CoffeeVampir3/Graphify/wiki/Root-Nodes-and-About-Them)
