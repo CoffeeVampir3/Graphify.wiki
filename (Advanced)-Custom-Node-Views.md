@@ -1,0 +1,23 @@
+`public abstract class CustomNodeView : VisualElement`
+
+Custom views are a visual element, as the system is built on UI elements. You will need to implement
+
+```cs
+    public abstract void CreateView(SerializedObject serializedRuntimeData);
+```
+
+And you will also need to register the view to the thing you're making a custom node view for:
+
+```cs
+    [RegisterViewFor(typeof(DialogueNode))]
+    public class DialogueNodeView : CustomNodeView {
+        public override void CreateView(SerializedObject serializedRuntimeData)
+        {
+            Label someLabel = new Label {text = "This node has a custom editor.!"};
+
+            Add(someLabel);
+        }
+    }
+```
+
+Node Views are visual elements, this element simply gets added to the node view's extension container.
