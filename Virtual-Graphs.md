@@ -1,3 +1,3 @@
 `class VirtualGraph`
 
-Virtual graphs are extremely simple, they're created by their parent `GraphController` at runtime. Virtual Graphs are simply an id'd instance of a Graph Controller. When utilizing a custom implementation of Virtual Graphs, keep in mind that when they're destroyed their id gets recycled back into the Graph Controller pool, so it's important not to dispose of your virtual graph too early or you'll have undefined behaviour. See the low level technical details for a complete understanding of how this class plays into the big picture if you're so inclined.
+Virtual graphs are extremely simple, they're created by their parent `GraphController` at runtime. Virtual Graphs are simply an id'd instance of a Graph Controller. See the low level technical details for a complete understanding of how this class plays into the big picture if you're so inclined.
