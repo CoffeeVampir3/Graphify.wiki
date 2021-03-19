@@ -27,8 +27,8 @@ ValuePorts are home to the connections aka Links of the graph. If you aren't sur
 Additionally, Value Ports have a shorthand for accesing the first link, advisable for use with single connection value ports, not with multi!
 
 ```cs
-   public T FirstValue() //Value of the first link
-   public RuntimeNode FirstNode() //Node of the first link
+   public T FirstValue(); //Value of the first link
+   public RuntimeNode FirstNode(); //Node of the first link
    public Link FirstLink(); //The... first link
 ```
 
