@@ -3,6 +3,18 @@
 Links are how the graph defines a connection between ports. Lets take a look at a reference example:
 ![leftRightExample](https://github.com/CoffeeVampir3/Graphify/blob/2569f480d3aefcea715f06eed3faabd39d5366c7/leftRightLinkExample.png)
 
-Here we see that Left Node and Right Node are connected together. The graph creates two links for this, one from Left Node to Right Node and one in the opposite direction. This is important to realize, that the link class defines a _one way connection between ports_. Equally important, the Link class is how you retreive the value of these ports! If you look back to our example, Right Node has an input port named "String Input"
+Here we see that Left Node and Right Node are connected together. The graph creates two links for this, one from Left Node to Right Node and one in the opposite direction. This is important to realize, that the link class defines a _one way connection between ports_. Equally important, the Link class is how you retreive the value of these ports! If you look back to our example, Right Node has an input port named "String Input", you can imagine this link as pointing back towards Left Node's "String Output" port.
 
 ![leftRightExample2](https://github.com/CoffeeVampir3/Graphify/blob/8565e17dc4e258164d2da2204a7c510a47b17f6a/leftRightLinkExample2.png)
+
+Now, if you want to know the value of this link, you can ask for the link value in one of two ways, either directly using `GetValueAs<T>` or by using a try get style `TryGetValue<T>`
+
+```cs
+    public bool TryGetValue<T>(out T value)
+```
+Attempts to get the value of this link as type T, returns true if it succeeded and out's a valid value, othewise returns false and T will be default(T).
+
+```cs
+    public T GetValueAs<T>()
+```
+Attempts to get the value of this link as type T, you are making an assumption here that the type is DEFINITELY <T>, if the type was not T an error will be logged (does not throw) and will return default(T). Provided the type is correct, this will of course return the value of the link.
