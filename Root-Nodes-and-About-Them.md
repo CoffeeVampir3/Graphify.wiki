@@ -7,7 +7,7 @@ Ensure that you actually *register* your root node to your graph controller, lik
     [RegisterTo(typeof(DialogueGraphController))]
     public class DialogueRoot : RuntimeNode, RootNode
     {
-        [Out, SerializeField]
+        [Out]
         public ValuePort<Any> rootPort = new ValuePort<Any>();
 
         protected override RuntimeNode OnEvaluate()
