@@ -1,3 +1,4 @@
 Welcome to Graphify! In this wiki you will find all the accompanying documentation necessary for you to level up your graphification abilities. To get started, you should take a look at the quickstart guide and branch off to more specific documentation as you become confused. Alternatively, you can take a look at the core components that you need for a basic graph:
 
 [Graph Controller](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Controllers)
+[Runtime Nodes](https://github.com/CoffeeVampir3/Graphify/wiki/Runtime-Nodes)
