@@ -7,3 +7,5 @@ Welcome to Graphify! In this wiki you will find all the accompanying documentati
 [Value Ports](https://github.com/CoffeeVampir3/Graphify/wiki/Value-Ports)
 
 [Root Node](https://github.com/CoffeeVampir3/Graphify/wiki/Root-Nodes-and-About-Them)
+
+[Graph Executor](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Executor)
