@@ -1,6 +1,6 @@
 ## Very Technical Details for Power Users
 
-Links are virtualized at runtime, when you create a new Virtual Graph using the Graph Controller `CreateVirtualGraph` the Graph Controller automatically creates a virtualized set of links and values. This allows for very little allocations and there's essentially no cost to each new Virtual Graph as a result. These links are indexed using the same index provided to the Virtual Graph when it was created, which you can find using `VirtualGraph.virtualId`. When you call something `Link.TryGetValue<T>` there's some magic going on related to the VirtualGraph id:
+Links are virtualized at runtime, when you create a new Virtual Graph using the Graph Controller `CreateVirtualGraph` the Graph Controller automatically creates a virtualized set of links and values. This is why the graph controller returns a "Virtual Graph" and not a graph controller, because you're actually only getting an ID allocated into a lookup table. This allows for very little allocations and there's essentially no cost to each new Virtual Graph as a result. These links are indexed using the same index provided to the Virtual Graph when it was created, which you can find using `VirtualGraph.virtualId`. When you call something `Link.TryGetValue<T>` there's some magic going on related to the VirtualGraph id:
 
 ```cs
     return valuePort.virtualizedMutablePortValues.TryGetValue(ValuePort.CurrentGraphIndex, out value);
