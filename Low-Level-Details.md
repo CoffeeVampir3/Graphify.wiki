@@ -29,3 +29,5 @@ And, we see that there's no magic call for this. This is to prevent users having
 ```
 
 To reset the value of the link, outside the context of a node you absolutely must provide the VirtualGraph's virtualId into reset or you will doom the universe.
+
+The lifespan of a Virtual Graph is tied to the object, hence why the object has the ID. Once a Virtual Graph is collected that ID goes back into the pool, and a new Virtual Graph can then be allocated with that ID.
