@@ -1,6 +1,6 @@
 `public abstract class CustomNodeView : VisualElement`
 
-Custom views are a visual element, as the system is built on UI elements. You will need to implement
+Custom views are a visual element, as the system is built on UI elements. In order to use any custom editor features you'll need to create an assembly defintion that includes `GraphifyEditor`. You will need to implement
 
 ```cs
     public abstract void CreateView(SerializedObject serializedRuntimeData);
