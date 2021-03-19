@@ -1,3 +1,7 @@
+### Quickstart
+
+If at any point you're confused about what in tarnation is going on around here, you can reference the more specific documentation here in the wiki.
+
 ### Graph Controllers
 
 Create a class that derives from GraphController:
