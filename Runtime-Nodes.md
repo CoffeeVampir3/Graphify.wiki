@@ -14,4 +14,4 @@ Runtime Node's are a blueprint for a particular node type, for example  if we cr
 ```
 
 Always helpful to have a visualization of what this will look like in a graph:
-
+![Runtime Node Example](https://github.com/CoffeeVampir3/Graphify/blob/97aecc3c5cc434d281d63a3d4307b2a591150ba6/dialogueNodeExample.png)
