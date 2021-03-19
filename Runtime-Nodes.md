@@ -21,3 +21,50 @@ Each attribute has it's own documentation, but we'll briefly cover what each doe
 
 ![Search Example](https://github.com/CoffeeVampir3/Graphify/blob/7b078838cb2e5b48ca1fac97d573639d6741a0a1/dialogueNodeSearchExample.png)
 
+`[In(false, Port.Capacity.Multi), SerializeField]` In defines a port as... well, an input. Here we also see this `false` refers to the backing value being visible, in our case we said false so it's not going to be visible. Additionally, we said `Port.Capacity.Multi` which means this port may connect to any number of other ports. Out is the same as in, but instead of in, it's out.
+
+### Evaluation
+`protected override RuntimeNode OnEvaluate()`
+
+All Runtime Nodes should implement an OnEvaluate function. This is called when the node becomes the active one in the graph. From here, you can really do whatever you want. I mean, it's your graph. But, for example, what if we wanted to read some input dialogue and write it out as a debug message?
+
+```cs
+    [RegisterTo(typeof(DialogueGraphController), "Dialogue Node")]
+    public class DialogueNode : RuntimeNode
+    {
+        //Dont show backing value, port can have any number of connections
+        [In(false, Port.Capacity.Multi), SerializeField]
+        public ValuePort<string> stringInput = new ValuePort<string>();
+        [Out(true, Port.Capacity.Multi), SerializeField]
+        public ValuePort<string> stringOutput = new ValuePort<string>();
+
+        protected override RuntimeNode OnEvaluate()
+        {
+            if (!stringInput.IsLinked()) 
+                return null; //We have no inputs! Whoops.
+
+            //For each input
+            foreach (var link in stringInput.Links)
+            {
+                //Try getting the value of our link,
+                if (link.TryGetValue<string>(out var value))
+                {
+                    //Then debug it!
+                    Debug.Log("Value of link: " + value);
+                }
+            }
+
+            //Afterwards, our node probably wants to go to the next one, if their isin't one
+            //though, we're stuck!
+            if (!stringOutput.IsLinked()) return null;
+            //Otherwise, lets walk to a random node that we're connected to, the connection
+            //says multi so we might as well use it!
+            var index = (Random.Range(0, stringOutput.Links.Count));
+            return stringOutput.Links[index].Node;
+        }
+    }
+```
+
+The comments should give you a pretty good hint, but lets break it down. `stringInput.IsLinked()` this will be true if stringInput has any valid links. Similarly, `link.TryGetValue<string>(out var value)` returns true if the link has a valid connection value which is a string, and if it does it out's it as `value` which we then `Debug.Log`. Cool!
+
+Next, we need our node to move, so we check if the output port is connected, just like we did for the input. If it's connected, we simply return a random link's node. Super easy. And with that, you understand Runtime Nodes!
