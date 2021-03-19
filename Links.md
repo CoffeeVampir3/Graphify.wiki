@@ -43,4 +43,4 @@ public RuntimeNode FirstNode();
 public Link FirstLink();
 ```
 
-These are all shorthands to get the value, node, or link from the first connection. This is very handy for single connection ports.
+These are all shorthands to get the value, node, or link from the first link. This is very handy for single connection ports, best practice is to avoid using these shorthands if your ports can connect to multiple ports.
