@@ -3,3 +3,5 @@ Welcome to Graphify! In this wiki you will find all the accompanying documentati
 [Graph Controller](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Controllers)
 
 [Runtime Nodes](https://github.com/CoffeeVampir3/Graphify/wiki/Runtime-Nodes)
+
+[Value Ports](https://github.com/CoffeeVampir3/Graphify/wiki/Value-Ports)
