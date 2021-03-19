@@ -7,7 +7,7 @@ Here we see that Left Node and Right Node are connected together. The graph crea
 
 ![leftRightExample2](https://github.com/CoffeeVampir3/Graphify/blob/8565e17dc4e258164d2da2204a7c510a47b17f6a/leftRightLinkExample2.png)
 
-Now, if you want to know the value of this link, you can ask for the link value in one of two ways, either directly using `GetValueAs<T>` or by using a try get style `TryGetValue<T>`
+Now, we see that Left Node's "String Output" port has a value of "My Output Port Is 5!" --how do we get this value from the port? You can ask for the link value in one of two ways, either directly using `GetValueAs<T>` or by using a try get style `TryGetValue<T>`
 
 ```cs
     public bool TryGetValue<T>(out T value)
