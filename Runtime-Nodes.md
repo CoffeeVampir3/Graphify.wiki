@@ -67,4 +67,4 @@ All Runtime Nodes should implement an OnEvaluate function. This is called when t
 
 The comments should give you a pretty good hint, but lets break it down. `stringInput.IsLinked()` this will be true if stringInput has any valid links. Similarly, `link.TryGetValue<string>(out var value)` returns true if the link has a valid connection value which is a string, and if it does it out's it as `value` which we then `Debug.Log`. Cool!
 
-Next, we need our node to move, so we check if the output port is connected, just like we did for the input. If it's connected, we simply return a random link's node. Super easy. And with that, you understand Runtime Nodes!
+Next, we need to move to a different node in the graph, so we check if the output port is connected, just like we did for the input. If it's connected, we simply return a random link's node. Super easy. And with that, you understand Runtime Nodes!
