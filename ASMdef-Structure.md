@@ -2,7 +2,7 @@
 
 It will be neccesary to include the GraphifyEditor assembly if you want to use custom views or stacks, it is recommended that you break your graph project into a Runtime assembly and an Editor assembly to keep things clean and simple as shown below. It's not needed to have a bridge assembly for most applications.
 
-Graphify is broken into three assemblies:
+# Graphify is broken into three assemblies:
 
 ## GraphifyRuntime
 
