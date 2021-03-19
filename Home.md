@@ -1,0 +1,1 @@
+Welcome to Graphify! In this wiki you will find all the accompanying documentation necessary for you to level up your graphification abilities.
