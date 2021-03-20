@@ -5,7 +5,7 @@ Lets take a look at a very basic graph:
 
 At runtime, each instance creates a virtual set of *links*, every virtual graph actually shares the same set of concrete objects, it does not instantiate new ones. This means each copy of a graph is nearly free, the vitualization process also means that creating a copy is also virtually free. You can imagine that each Virtual Graph is just an index into an actual graph (because it is.)
 ![virtualized graph](https://github.com/CoffeeVampir3/Graphify/blob/28836c33ac7e4e5a3012b01b55b1dd3d030d33d5/virtualizationAlpha'd.png)
-This is a good way to imagine how the virtualization proces works, you're creating a nice "slice" where the only unique thing about each slice is the link values.
+This is a good way to imagine how the virtualization proces works, you're creating a new "slice" where the only unique thing about each slice is the link values.
 
 ## More on Links
 
