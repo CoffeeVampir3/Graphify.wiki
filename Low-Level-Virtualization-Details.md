@@ -1,5 +1,10 @@
 # What is Virtualization about?
 
+Lets take a look at a very basic graph:
+![Basic Graph Example](https://github.com/CoffeeVampir3/Graphify/blob/28836c33ac7e4e5a3012b01b55b1dd3d030d33d5/virtualizationBasicGraphExample.png)
+
+At runtime, each instance creates a virtual set of *links*, every virtual graph actually shares the same set of concrete objects, it does not instantiate new ones. This means each copy of a graph is nearly free, the vitualization process also means that creating a copy is also virtually free. You can imagine that each Virtual Graph is just an index into an actual graph (because it is.)
+![virtualized graph](https://github.com/CoffeeVampir3/Graphify/blob/28836c33ac7e4e5a3012b01b55b1dd3d030d33d5/virtualizationAlpha'd.png)
 
 
 Links are virtualized at runtime, when you create a new Virtual Graph using the Graph Controller `CreateVirtualGraph` the Graph Controller automatically creates a virtualized set of links and values. This is why the graph controller returns a "Virtual Graph" and not a graph controller, because you're actually only getting an ID allocated into a lookup table. This allows for very little allocations and there's essentially no cost to each new Virtual Graph as a result. These links are indexed using the same index provided to the Virtual Graph when it was created, which you can find using `VirtualGraph.virtualId`. When you call something `Link.TryGetValue<T>` there's some magic going on related to the VirtualGraph id:
