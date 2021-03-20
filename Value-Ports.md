@@ -4,7 +4,7 @@ Value Port's are the heart of any graph, they define the directional flow and th
 
 ```cs
     //These options in english are: "Show Backing Value : False", "Port Capacity: Multi"
-    [In(false, Port.Capacity.Multi), SerializeField]
+    [In(false, Capacity.Multi), SerializeField]
     public ValuePort<string> stringInput = new ValuePort<string>();
 ```
 
