@@ -1,8 +1,8 @@
 In and Out are what tells your `Value Port` how to exist. They accomplish exactly the same goal, except for what direction the port goes in.
 
 ```cs
-    public In(bool showBackingValue = false, Port.Capacity portCapacity = Port.Capacity.Single);
-    public Out(bool showBackingValue = false, Port.Capacity portCapacity = Port.Capacity.Single);
+    public In(bool showBackingValue = false, Capacity portCapacity = Capacity.Single);
+    public Out(bool showBackingValue = false, Capacity portCapacity = Capacity.Single);
 ```
 
 Here you see your options, `showBackingValue` instructs the layout whether or not to display the backing value. What is the backing value? It's this thing:
@@ -11,4 +11,4 @@ Here you see your options, `showBackingValue` instructs the layout whether or no
 
 You can see in this node example, the input value port does not have it's backing value shown.
 
-The other option is `Capacity` which you have two options. `Port.Capacity.Single` or `Port.Capacity.Multi`. Single means your port can link to one and only one other port. Multi means it can link all over the place.
+The other option is `Capacity` which you have two options. `Capacity.Single` or `Capacity.Multi`. Single means your port can link to one and only one other port. Multi means it can link all over the place.
