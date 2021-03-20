@@ -44,9 +44,9 @@ Now to add something we can connect to, we'll make another node, this time one w
     public class MySecondNode : RuntimeNode
     {
         //These port options are: "Show Backing Value?", "Port Capacity" and default to false/single if none are selected.
-        [In(false, Port.Capacity.Multi), SerializeField]
+        [In(false, Capacity.Multi), SerializeField]
         public ValuePort<string> stringValue = new ValuePort<string>();
-        [Out(true, Port.Capacity.Multi), SerializeField]
+        [Out(true, Capacity.Multi), SerializeField]
         public ValuePort<string> stringValue2 = new ValuePort<string>();
     }
 ```
@@ -80,9 +80,9 @@ Now when your root node gets evaluated, if it's linked to anything, it'll return
     [RegisterTo(typeof(TestGraphController), "Wow/Node")]
     public class MySecondNode : RuntimeNode
     {
-        [In(false, Port.Capacity.Multi), SerializeField]
+        [In(false, Capacity.Multi), SerializeField]
         public ValuePort<string> stringInput = new ValuePort<string>();
-        [Out(true, Port.Capacity.Multi), SerializeField]
+        [Out(true, Capacity.Multi), SerializeField]
         public ValuePort<string> stringOutput = new ValuePort<string>();
 
         protected override RuntimeNode OnEvaluate()
