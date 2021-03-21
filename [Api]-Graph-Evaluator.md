@@ -32,6 +32,14 @@ Initializes this Evaluator, as you can see, this creates a virtual graph which t
 Steps the graph forward one step and returns the node it's going to evaluate next. If there's no next node, it will return null.
 
 ```cs
+    public RuntimeNode Current => currentNode;
+    public RuntimeNode Next => nextNode;
+    public RuntimeNode Prev => previousNode;
+```
+
+At any point if you'd like to query which nodes are relevant to the Evaluator, these are the nodes which are being tracked by it.
+
+```cs
     public void Reset()
     {
         currentNode = graphController.rootNode;
