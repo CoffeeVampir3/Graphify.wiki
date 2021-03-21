@@ -24,13 +24,12 @@ public bool HasMultipleLinks()
 ```
 Does your port have more than one link?
 
-
 ```cs
 public T FirstValue();
 public RuntimeNode FirstNode();
 public Link FirstLink();
 ```
-These are shorthand functions for `links[0].Node` etc. Best practices would say if a port has `Capacity.Single` you should use these methods, if it's a multi-port I would advise against using these.
+These are shorthand functions for `links[0].Node` etc. Best practices would say if a port has `Capacity.Single` you should use these methods, if it's a multi-port I would advise against using these. Note that FirstValue will return `default` if there's no valid value to get.
 
 
 ```cs
