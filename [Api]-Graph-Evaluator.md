@@ -7,7 +7,7 @@ Graph Evaluator provides a convenient way to walk through your graph at runtime.
 ```cs
     public GraphController graphController;
 ```
-The graph controller that this evaluator will be evaluating. 
+The graph controller that this evaluator will be evaluating. This is designed to be easily used by dragging and dropping a Graph Controller onto this, but hey do what makes you happy.
 
 ```cs
     public void Initialize()
