@@ -1,11 +1,11 @@
-`public partial class GraphExecutor`
+`public partial class GraphEvaluator`
 
-The Graph Executor class is responsible for running your graphs. Simply add a `GraphExecutor` to any object, for example a MonoBehaviour:
+The Graph Evaluator class is responsible for running your graphs. Simply add a `GraphEvaluator` to any object, for example a MonoBehaviour:
 
 ```cs
     public class GraphTester : MonoBehaviour
     {
-        public GraphExecutor executor;
+        public GraphEvaluator evaluator;
        
         private void Start()
         {
