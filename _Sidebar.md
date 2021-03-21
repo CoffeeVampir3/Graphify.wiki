@@ -16,3 +16,5 @@
 * [Graph Evaluator](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Graph-Evaluator)
 * [Value Port](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Value-Port)
 * [Links](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Links)
+* Attributes
+* * [[In] and [Out]](https://github.com/CoffeeVampir3/Graphify/wiki/%5BIn%5D-and-%5BOut%5D)
