@@ -106,25 +106,25 @@ This will output the value of everything connected to the stringInput ports as l
 
 ## Running a Graph:
 
-To execute a graph, you use the GraphExecutor class:
+To execute a graph, you use the `GraphEvaluator` class:
 ```cs
     public class GraphTester : MonoBehaviour
     {
-        public GraphExecutor executor;
+        public GraphEvaluator evaluator;
 
         private void Start()
         {
-            executor.Initialize();
+            evaluator.Initialize();
         }
 
         private float lastTime = 0f;
         private void Update()
         {
             if ((Time.unscaledTime - lastTime < 2.00f)) return;
-            executor.Step();
+            evaluator.Step();
             lastTime = Time.unscaledTime;
         }
     }
 ```
 
-Make sure to drag your GraphController into the executor, this will make the executor try to execute one step of your graph every two seconds. Give it a try!
+Make sure to drag your GraphController into the executor, this will make the evaluator try to evaluate one step of your graph every two seconds. Give it a try!
