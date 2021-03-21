@@ -40,7 +40,7 @@ These are shorthand functions for `links[0].Node` etc. Best practices would say 
             get => //...
         }
 ```
-The value of THIS port to the given value. This is the value that other ports query for. In the editor playmode debugger, you will not see the value of ports changed using LocalValue. This is to avoid confusing users, but don't be confused yourself. If you'd like to display the changing values in your graph, you can use a Custom View and query `RuntimeData.myPort.LocalValue`
+The value of THIS port to the given value. This is the value that other ports query for. In the editor playmode debugger, you will not see the value of ports changed using LocalValue. This is to avoid confusing users, but don't be confused yourself. If you'd like to display the changing values in your graph, you can use a Custom View and query `forNode.myPort.LocalValue`
 
 
 ```cs
