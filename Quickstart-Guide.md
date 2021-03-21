@@ -115,13 +115,16 @@ To execute a graph, you use the GraphExecutor class:
         private void Start()
         {
             executor.Initialize();
+        }
 
-            for (int i = 0; i < 4; i++)
-            {
-                executor.Step();
-            }
+        private float lastTime = 0f;
+        private void Update()
+        {
+            if ((Time.unscaledTime - lastTime < 2.00f)) return;
+            executor.Step();
+            lastTime = Time.unscaledTime;
         }
     }
 ```
 
-Make sure to drag your GraphController into the executor, this will make the executor try to execute your graph up to four steps.
+Make sure to drag your GraphController into the executor, this will make the executor try to execute one step of your graph every two seconds. Give it a try!
