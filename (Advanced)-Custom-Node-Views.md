@@ -3,7 +3,7 @@
 Custom views are a visual element, as the system is built on UI elements. In order to use any custom editor features you'll need to create an assembly defintion that includes `GraphifyEditor`. You will need to implement
 
 ```cs
-    public abstract void CreateView(SerializedObject serializedRuntimeData);
+    public abstract void CreateView(SerializedObject serializedRuntimeData, RuntimeNode forNode);
 ```
 
 And you will also need to register the view to the thing you're making a custom node view for:
@@ -11,7 +11,7 @@ And you will also need to register the view to the thing you're making a custom 
 ```cs
     [RegisterViewFor(typeof(DialogueNode))]
     public class DialogueNodeView : CustomNodeView {
-        public override void CreateView(SerializedObject serializedRuntimeData)
+        public override void CreateView(SerializedObject serializedRuntimeData, RuntimeNode forNode)
         {
             Label someLabel = new Label {text = "This node has a custom editor.!"};
 
