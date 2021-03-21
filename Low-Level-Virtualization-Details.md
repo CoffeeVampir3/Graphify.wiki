@@ -21,22 +21,16 @@ This is the code that actually returns the value of a link, you can see it's usi
     {
         //Make sure we're looking up the right graph index when we lookup our port values.
         ValuePort.CurrentGraphIndex = graphIndex;
-        return OnEvaluate();
+        return OnEvaluate(graphIndex);
     }
 ```
 
-This all happens magically, under the hood, but it's important to know for particular features, for example, what if I want to reset the value of a link? Well, it's easy, you call `Reset` on the link.
+As you can see, this is where the contextId that gets passed into `OnEvaluate` comes from. You can use the same contextId passed into OnEvaluate then to do something like
 
 ```cs
-   Reset(int graphId);
+   Reset(contextId);
 ```
 
-And, we see that there's no magic call for this. This is to prevent users having something unexpected happen when Reset is called, if you're calling from the context of a node being evaluated, it's safe to call
-
-```cs
-   Reset(ValuePort.CurrentGraphIndex);
-```
-
-To reset the value of the link, outside the context of a node you absolutely must provide the VirtualGraph's virtualId into reset or you will doom the universe.
+This would reset the value of links for that node to the Graph Controllers initial values for that node.
 
 The lifespan of a Virtual Graph is tied to the object, hence why the object has the ID. Once a Virtual Graph is collected that ID goes back into the pool, and a new Virtual Graph can then be allocated with that ID.
