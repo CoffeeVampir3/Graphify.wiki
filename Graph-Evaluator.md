@@ -2,6 +2,8 @@
 
 For Api see [Graph Evaluator Api](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Graph-Evaluator)
 
+## Evaluator
+
 The Graph Evaluator class is responsible for running your graphs. Simply add a `GraphEvaluator` to any object, for example a MonoBehaviour:
 
 ```cs
