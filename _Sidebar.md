@@ -1,11 +1,12 @@
 **Quickstart**
 
-* [Graph Controller](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Controllers)
-* [Runtime Nodes](https://github.com/CoffeeVampir3/Graphify/wiki/Runtime-Nodes)
-* [Root Node](https://github.com/CoffeeVampir3/Graphify/wiki/Root-Nodes-and-About-Them)
-* [Value Ports](https://github.com/CoffeeVampir3/Graphify/wiki/Value-Ports)
-* [Links](https://github.com/CoffeeVampir3/Graphify/wiki/Links)
-* [Graph Evaluator](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Executor)
+* [Quickstart Guide](https://github.com/CoffeeVampir3/Graphify/wiki/Quickstart-Guide)
+** [Graph Controller](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Controllers)
+** [Runtime Nodes](https://github.com/CoffeeVampir3/Graphify/wiki/Runtime-Nodes)
+** [Root Node](https://github.com/CoffeeVampir3/Graphify/wiki/Root-Nodes-and-About-Them)
+** [Value Ports](https://github.com/CoffeeVampir3/Graphify/wiki/Value-Ports)
+** [Links](https://github.com/CoffeeVampir3/Graphify/wiki/Links)
+** [Graph Evaluator](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Executor)
 
 **Api Documentation**
 
