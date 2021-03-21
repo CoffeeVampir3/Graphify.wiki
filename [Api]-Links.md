@@ -1,4 +1,6 @@
-`public class Link`
+```cs
+public class Link
+```
 
 This is the Api, for general information see [Link Usage](https://github.com/CoffeeVampir3/Graphify/wiki/Links)
 
