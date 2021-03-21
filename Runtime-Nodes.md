@@ -2,6 +2,8 @@
 
 For Api see [Runtime Node Api](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Runtime-Node)
 
+## Runtime Node
+
 Runtime Node's are a blueprint for a particular node type, for example  if we create a simple Runtime Node like so:
 
 ```cs
