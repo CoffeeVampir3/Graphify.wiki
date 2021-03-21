@@ -32,7 +32,7 @@ Initializes this Evaluator, as you can see, this creates a virtual graph which t
 Steps the graph forward one step and returns the node it's going to evaluate next. If there's no next node, it will return null.
 
 ```cs
-public void Reset()
+    public void Reset()
     {
         currentNode = graphController.rootNode;
         nextNode = null;
