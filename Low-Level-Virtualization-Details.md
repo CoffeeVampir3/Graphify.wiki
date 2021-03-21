@@ -28,9 +28,9 @@ This is the code that actually returns the value of a link, you can see it's usi
 As you can see, this is where the contextId that gets passed into `OnEvaluate` comes from. You can use the same contextId passed into OnEvaluate then to do something like
 
 ```cs
-   Reset(contextId);
+   link.Reset(contextId);
 ```
 
-This would reset the value of links for that node to the Graph Controllers initial values for that node.
+This would reset the value of that link -- for the virtual graph with that contextId -- to the value initial value (pulled from the actual Graph Controller)
 
 The lifespan of a Virtual Graph is tied to the object, hence why the object has the ID. Once a Virtual Graph is collected that ID goes back into the pool, and a new Virtual Graph can then be allocated with that ID.
