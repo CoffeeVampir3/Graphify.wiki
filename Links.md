@@ -1,5 +1,9 @@
 `class Link`
 
+For api see [Link Api](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Links)
+
+# Links
+
 Links are how the graph defines a connection between ports. Lets take a look at a reference example:
 ![leftRightExample](https://github.com/CoffeeVampir3/Graphify/blob/2569f480d3aefcea715f06eed3faabd39d5366c7/leftRightLinkExample.png)
 
