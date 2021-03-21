@@ -6,8 +6,10 @@ The API is currently in alpha stages, expect to see some changes!
 
 [Runtime Nodes](https://github.com/CoffeeVampir3/Graphify/wiki/Runtime-Nodes)
 
+[Root Node](https://github.com/CoffeeVampir3/Graphify/wiki/Root-Nodes-and-About-Them)
+
 [Value Ports](https://github.com/CoffeeVampir3/Graphify/wiki/Value-Ports)
 
-[Root Node](https://github.com/CoffeeVampir3/Graphify/wiki/Root-Nodes-and-About-Them)
+[Links](https://github.com/CoffeeVampir3/Graphify/wiki/Links)
 
 [Graph Evaluator](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Executor)
