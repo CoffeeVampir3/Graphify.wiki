@@ -69,4 +69,4 @@ The comments should give you a pretty good hint, but lets break it down. `string
 
 Next, we need to move to a different node in the graph, so we check if the output port is connected, just like we did for the input. If it's connected, we simply return a random link's node. Super easy. And with that, you understand Runtime Nodes!
 
-A very important note is that runtime nodes are shared between graph instances. What does that mean? If you have a graph controller which is shared by multiple Graph Executors, you should not create nodes that are context-sensitive. A good rule of thumb, do not *store* variables in your Runtime Node classes that are not ports.
+A very important note is that runtime nodes are shared between graph instances. What does that mean? If you have a graph controller which is shared by multiple Graph Executors, you should not create nodes that are context-sensitive. A good rule of thumb, do not *store* variables in your Runtime Node classes that are not ports. You can absolutely work around this, take a look at the low level virtualization details if you're curious.
