@@ -10,4 +10,4 @@ The API is currently in alpha stages, expect to see some changes!
 
 [Root Node](https://github.com/CoffeeVampir3/Graphify/wiki/Root-Nodes-and-About-Them)
 
-[Graph Executor](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Executor)
+[Graph Evaluator](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Executor)
