@@ -21,7 +21,7 @@ Each attribute has it's own documentation, but we'll briefly cover what each doe
 
 ![Search Example](https://github.com/CoffeeVampir3/Graphify/blob/7b078838cb2e5b48ca1fac97d573639d6741a0a1/dialogueNodeSearchExample.png)
 
-`[In(false, Port.Capacity.Multi), SerializeField]` In defines a port as... well, an input. Here we also see this `false` refers to the backing value being visible, in our case we said false so it's not going to be visible. Additionally, we said `Port.Capacity.Multi` which means this port may connect to any number of other ports. Out is the same as in, but instead of in, it's out.
+`[In(false, Capacity.Multi), SerializeField]` In defines a port as... well, an input. Here we also see this `false` refers to the backing value being visible, in our case we said false so it's not going to be visible. Additionally, we said `Capacity.Multi` which means this port may connect to any number of other ports. Out is the same as in, but instead of in, it's out.
 
 ### Evaluation
 `protected override RuntimeNode OnEvaluate()`
