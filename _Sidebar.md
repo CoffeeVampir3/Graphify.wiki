@@ -18,3 +18,4 @@
 * [Links](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Links)
 * Attributes
 * * [[In] and [Out]](https://github.com/CoffeeVampir3/Graphify/wiki/%5BIn%5D-and-%5BOut%5D)
+* * [[RegisterTo]](https://github.com/CoffeeVampir3/Graphify/wiki/%5BRegisterTo%5D)
