@@ -1,6 +1,6 @@
 `public class ValuePort<T>`
 
-For Api see [Value Port Api](https://github.com/CoffeeVampir3/Graphify/wiki/Value-Ports)
+For Api see [Value Port Api](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Value-Port)
 
 Value Port's are the heart of any graph, they define the directional flow and the data passing between nodes. Value Ports are defined on Runtime Nodes, so you should check out those docs first. Defining a Value Port is easy,
 
