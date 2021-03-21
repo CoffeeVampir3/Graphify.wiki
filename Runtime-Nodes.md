@@ -6,9 +6,9 @@ Runtime Node's are a blueprint for a particular node type, for example  if we cr
     [RegisterTo(typeof(DialogueGraphController), "Dialogue Node")]
     public class DialogueNode : RuntimeNode
     {
-        [In(false, Port.Capacity.Multi), SerializeField]
+        [In(false, Capacity.Multi), SerializeField]
         public ValuePort<string> stringInput = new ValuePort<string>();
-        [Out(true, Port.Capacity.Multi), SerializeField]
+        [Out(true, Capacity.Multi), SerializeField]
         public ValuePort<string> stringOutput = new ValuePort<string>();
     }
 ```
@@ -33,9 +33,9 @@ All Runtime Nodes should implement an OnEvaluate function. This is called when t
     public class DialogueNode : RuntimeNode
     {
         //Dont show backing value, port can have any number of connections
-        [In(false, Port.Capacity.Multi), SerializeField]
+        [In(false, Capacity.Multi), SerializeField]
         public ValuePort<string> stringInput = new ValuePort<string>();
-        [Out(true, Port.Capacity.Multi), SerializeField]
+        [Out(true, Capacity.Multi), SerializeField]
         public ValuePort<string> stringOutput = new ValuePort<string>();
 
         protected override RuntimeNode OnEvaluate(int contextId)
@@ -69,4 +69,38 @@ The comments should give you a pretty good hint, but lets break it down. `string
 
 Next, we need to move to a different node in the graph, so we check if the output port is connected, just like we did for the input. If it's connected, we simply return a random link's node. Super easy. And with that, you understand Runtime Nodes!
 
-A very important note is that runtime nodes are shared between graph instances. What does that mean? If you have a graph controller which is shared by multiple Graph Executors, you should not create nodes that are context-sensitive. A good rule of thumb, do not *store* variables in your Runtime Node classes that are not ports. You can absolutely work around this, take a look at the low level virtualization details if you're curious.
+A very important note is that runtime nodes are shared between graph instances. What does that mean? If you have a graph controller which is shared by multiple Graph Executors, you should use the contextId passed into OnEvaluate to store your context-sensitive node data in a `Dictionary` or some type of lookup. Here's an example of what that would look like:
+
+```cs
+    [RegisterTo(typeof(DialogueGraphController), "Dialogue Node")]
+    public class DialogueNode : RuntimeNode
+    {
+        [In(false, Capacity.Multi), SerializeField]
+        public ValuePort<string> stringInput = new ValuePort<string>();
+        [Out(true, Capacity.Multi), SerializeField]
+        public ValuePort<string> stringOutput = new ValuePort<string>();
+
+
+        private Dictionary<int, string> exampleContextSensitiveData = new Dictionary<int, string>();
+        protected override RuntimeNode OnEvaluate(int contextId)
+        {
+            if (exampleContextSensitiveData.TryGetValue(contextId, out var lastValue))
+            {
+                Debug.Log(lastValue);
+            }
+
+            exampleContextSensitiveData[contextId] = "new context sensitive value!";
+            foreach (var link in stringInput.Links)
+            {
+                if (link.TryGetValue<string>(out var value))
+                {
+                    Debug.Log("Value of link: " + value);
+                }
+            }
+
+            if (!stringOutput.IsLinked()) return this;
+            var index = (Random.Range(0, stringOutput.Links.Count));
+            return stringOutput.Links[index].Node;
+        }
+    }
+```
