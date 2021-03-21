@@ -2,9 +2,9 @@
 public abstract class ValuePort
 ```
 
-## Value Ports
-
 This is the Api, for usage see [Value Port Usage](https://github.com/CoffeeVampir3/Graphify/wiki/Value-Ports)
+
+## Value Ports
 
 ```cs
 public List<Link> Links => links;
