@@ -38,7 +38,7 @@ All Runtime Nodes should implement an OnEvaluate function. This is called when t
         [Out(true, Port.Capacity.Multi), SerializeField]
         public ValuePort<string> stringOutput = new ValuePort<string>();
 
-        protected override RuntimeNode OnEvaluate()
+        protected override RuntimeNode OnEvaluate(int contextId)
         {
             if (!stringInput.IsLinked()) 
                 return null; //We have no inputs! Whoops.
