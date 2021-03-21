@@ -2,6 +2,8 @@
 
 For usage documentation see [Graph Evaluator Usage](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Evaluator)
 
+## Graph Evaluator
+
 Graph Evaluator provides a convenient way to walk through your graph at runtime. It provides the editor-linking capabilites allowing you to visualize your graph as it runs.
 
 ```cs
