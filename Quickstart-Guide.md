@@ -67,7 +67,7 @@ Now you know how to make nodes and ports! Next, how do you make the graph do som
         [Out, SerializeField]
         public ValuePort<Any> rootPort = new ValuePort<Any>();
 
-        protected override RuntimeNode OnEvaluate()
+        protected override RuntimeNode OnEvaluate(int contextId)
         {
             if (!rootPort.IsLinked()) return null;
             return rootPort.FirstNode();
@@ -85,7 +85,7 @@ Now when your root node gets evaluated, if it's linked to anything, it'll return
         [Out(true, Capacity.Multi), SerializeField]
         public ValuePort<string> stringOutput = new ValuePort<string>();
 
-        protected override RuntimeNode OnEvaluate()
+        protected override RuntimeNode OnEvaluate(int contextId)
         {
             foreach (var link in stringInput.Links)
             {
