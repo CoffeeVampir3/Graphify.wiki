@@ -3,7 +3,7 @@
 Lets take a look at a very basic graph:
 ![Basic Graph Example](https://github.com/CoffeeVampir3/Graphify/blob/28836c33ac7e4e5a3012b01b55b1dd3d030d33d5/virtualizationBasicGraphExample.png)
 
-At runtime, the Graph Executor creates a virtual set of *links* and creates a Virtual Graph, which is essentially only a blueprint of the real Graph Controller's semantic connections. Every virtual graph actually shares the same set of concrete objects, it does not instantiate new ones. This means each copy of a graph is nearly free, the vitualization process also means that creating a copy is also virtually free. You can imagine that each Virtual Graph is just an index into an actual graph (because it is.)
+At runtime, the Graph Evaluator creates a virtual set of *links* and creates a Virtual Graph, which is essentially only a blueprint of the real Graph Controller's semantic connections. Every virtual graph actually shares the same set of concrete objects, it does not instantiate new ones. This means each copy of a graph is nearly free, the vitualization process also means that creating a copy is also virtually free. You can imagine that each Virtual Graph is just an index into an actual graph (because it is.)
 ![virtualized graph](https://github.com/CoffeeVampir3/Graphify/blob/28836c33ac7e4e5a3012b01b55b1dd3d030d33d5/virtualizationAlpha'd.png)
 This is a good way to imagine how the virtualization proces works, you're creating a new "slice" where the only unique thing about each slice is the link values. The nodes themselves do not change from one to another.
 
