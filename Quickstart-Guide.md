@@ -38,7 +38,7 @@ Now you can hop in and check out your first graph, simply create an instance of 
 
 ## More About Nodes
 
-Now to add something we can connect to, we'll make another node, this time one we can create in the graph:
+Now to add something we can connect to, we'll make another [Runtime Node](https://github.com/CoffeeVampir3/Graphify/wiki/Runtime-Nodes), this time one we can create in the graph:
 ```cs
     [RegisterTo(typeof(TestGraphBlueprint), "My Second Node")]
     public class MySecondNode : RuntimeNode
