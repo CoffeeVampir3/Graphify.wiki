@@ -118,7 +118,7 @@ This will output the value of everything connected to the stringInput ports as l
 
 ## Running a Graph:
 
-To execute a graph, you use the `GraphEvaluator` class:
+To execute a graph, you use the [Graph Evaluator](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Evaluator) class:
 ```cs
     public class GraphTester : MonoBehaviour
     {
