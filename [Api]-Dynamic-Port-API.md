@@ -3,7 +3,7 @@ public abstract class DynamicValuePort : BasePort
 ```
 
 Dynamic Ports inherit base port [Base Port API](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Base-Ports)
-** The behaviour of the First functions is undefined for dynamic ports **
+**The behaviour of the First functions is undefined for dynamic ports**
 
 This is the api page, for usage see: [Dynamic Port Usage](https://github.com/CoffeeVampir3/Graphify/wiki/Dynamic-Value-Ports)
 
