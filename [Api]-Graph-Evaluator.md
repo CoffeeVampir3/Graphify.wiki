@@ -11,7 +11,7 @@ Graph Evaluator provides a convenient way to walk through your graph at runtime.
 ```cs
 public GraphBlueprint graphBlueprint;
 ```
-The Graph Blueprint that this evaluator will be evaluating. This is designed to be easily used by dragging and dropping the blueprint reference in, but hey do what makes you happy.
+This is designed to be easily used by dragging and dropping the any graph blueprint reference in, but hey do what makes you happy.
 
 ```cs
 public void Initialize()
