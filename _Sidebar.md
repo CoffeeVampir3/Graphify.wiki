@@ -24,4 +24,4 @@
 * * [Custom Node Views](https://github.com/CoffeeVampir3/Graphify/wiki/(Advanced)-Custom-Node-Views)
 * * [Stack Nodes](https://github.com/CoffeeVampir3/Graphify/wiki/(Advanced)-Stack-Nodes)
 * Advanced
-* * https://github.com/CoffeeVampir3/Graphify/wiki/Low-Level-Virtualization-Details
+* * [Virtualization](https://github.com/CoffeeVampir3/Graphify/wiki/Low-Level-Virtualization-Details)
