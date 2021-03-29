@@ -9,14 +9,14 @@ For usage documentation see [Graph Evaluator Usage](https://github.com/CoffeeVam
 Graph Evaluator provides a convenient way to walk through your graph at runtime. It provides the editor-linking capabilites allowing you to visualize your graph as it runs.
 
 ```cs
-public GraphController graphController;
+public GraphBlueprint graphBlueprint;
 ```
-The graph controller that this evaluator will be evaluating. This is designed to be easily used by dragging and dropping a Graph Controller onto this, but hey do what makes you happy.
+The Graph Blueprint that this evaluator will be evaluating. This is designed to be easily used by dragging and dropping the blueprint reference in, but hey do what makes you happy.
 
 ```cs
 public void Initialize()
 {
-    virtualizedGraph = graphController.CreateVirtualGraph();
+    virtualizedGraph = graphBlueprint.CreateVirtualGraph();
     Reset();
 }
 ```
@@ -46,7 +46,7 @@ At any point if you'd like to query which nodes are relevant to the Evaluator, t
 ```cs
 public void Reset()
 {
-    currentNode = graphController.rootNode;
+    currentNode = graphBlueprint.rootNode;
     nextNode = null;
     previousNode = null;
 //...
