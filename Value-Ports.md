@@ -20,7 +20,7 @@ ValuePorts are home to the connections aka Links of the graph. If you aren't sur
     foreach (var link in stringInput.Links)
     {
         //Try getting the value of our link,
-        if (link.TryGetValue<string>(out var value))
+        if (stringInput.TryGetValue(link, out var value))
         {
             //Then debug it!
             Debug.Log("Value of link: " + value);
@@ -28,10 +28,13 @@ ValuePorts are home to the connections aka Links of the graph. If you aren't sur
     }
 ```
 
+As a note, if you'd like to try getting the link value as a type other than the type of your value port, you can use `public bool TryGetValueAs<SomeType>(Link link, out SomeType value)`
+
 Additionally, Value Ports have a shorthand for accesing the first link, advisable for use with single connection value ports, not with multi!
 
 ```cs
    public T FirstValue(); //Value of the first link
+   public bool TryGetFirstValue(out T value);
    public RuntimeNode FirstNode(); //Node of the first link
    public Link FirstLink(); //The... first link
 ```
