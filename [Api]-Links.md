@@ -16,7 +16,7 @@ Returns the distant node this link is linked to.
 ```cs
 public int PortIndex => localPortIndex;
 ```
-
+![](https://github.com/CoffeeVampir3/Graphify/blob/fb5447d2610d3534fcbd3302b21c54e872716868/dynamicPortIndexExample.png)
 Used for dynamic ports, indicates which port index this is.
 
 ```cs
