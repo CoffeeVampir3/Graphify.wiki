@@ -17,7 +17,7 @@ public RuntimeNode FirstNode()
 }
 ```
 
-Returns the first link's node or null. Best practice is to use these first functions only on ports using `Capacity.Single` since they are guaranteed to only have one link at most.
+Returns the first link's node or null. Best practice is to use these first functions only on ports using `Capacity.Single` since they are guaranteed to only have one link at most. Don't use first functions on Dynamic Ports.
 
 ```cs
 public Link FirstLink()
@@ -26,7 +26,7 @@ public Link FirstLink()
 }
 ```
 
-Returns the first link or null. Best practice is to use these first functions only on ports using `Capacity.Single` since they are guaranteed to only have one link at most.
+Returns the first link or null. Best practice is to use these first functions only on ports using `Capacity.Single` since they are guaranteed to only have one link at most. Don't use first functions on Dynamic Ports.
 
 ```cs
 public bool IsLinked()
