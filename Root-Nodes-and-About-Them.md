@@ -4,13 +4,13 @@ All graphs need a root node, it's not optional. To create one, you need a Runtim
 
 Ensure that you actually *register* your root node to your graph controller, like so
 ```cs
-    [RegisterTo(typeof(DialogueGraphController))]
+    [RegisterTo(typeof(DialogueGraphBlueprint))]
     public class DialogueRoot : RuntimeNode, RootNode
     {
         [Out]
         public ValuePort<Any> rootPort = new ValuePort<Any>();
 
-        protected override RuntimeNode OnEvaluate()
+        protected override RuntimeNode OnEvaluate(int contextId)
         {
             if (!rootPort.IsLinked()) return this;
             return rootPort.FirstNode();
@@ -19,4 +19,3 @@ Ensure that you actually *register* your root node to your graph controller, lik
 ```
 
 Just about the most generic root node imaginable. Technically, you can give your root node a searchable path and create multiple instances. That's not a good idea. Just let the root node be the root node, yeah?
-
