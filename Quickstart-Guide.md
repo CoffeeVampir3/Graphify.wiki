@@ -2,7 +2,7 @@ If at any point you're confused about what in tarnation is going on around here,
 
 ## Graph Blueprints
 
-Create a class that derives from GraphBlueprint:
+Create a class that derives from [Graph Blueprint](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Blueprint)
 ```cs
     [CreateAssetMenu]
     public class TestGraphBlueprint : GraphBlueprint
