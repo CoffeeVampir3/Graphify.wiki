@@ -12,7 +12,7 @@ Create a class that derives from [Graph Blueprint](https://github.com/CoffeeVamp
 
 ## Root Nodes
 
-Every graph needs a root node, to give our blueprint a root we must create and register our new root node:
+Every graph needs a [Root Node](https://github.com/CoffeeVampir3/Graphify/wiki/Root-Nodes-and-About-Them), to give our blueprint a root we must create and register our new root node:
 ```cs
     [RegisterTo(typeof(TestGraphBlueprint))]
     public class RootTester : RuntimeNode, RootNode
