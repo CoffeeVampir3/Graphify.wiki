@@ -24,7 +24,7 @@ Tries to get the value of the given link, this will automatically infer the conn
 public bool TryGetValueAs<SomeType>(Link link, out SomeType value);
 ```
 
-Tries to get the value of the given link as <SomeType>.
+Tries to get the value of the given link as \<SomeType\>.
 
 ```cs
 public bool IsLinked()
