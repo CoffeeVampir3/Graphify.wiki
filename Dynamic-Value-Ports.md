@@ -20,4 +20,4 @@ foreach (var link in stringOutputWW2.Links)
 ```
 
 This code will output the value of all links connected to dynamic port #4. Dynamic ports are 0 indexed, here's an illustration:
-[0 index example](https://github.com/CoffeeVampir3/Graphify/blob/fb5447d2610d3534fcbd3302b21c54e872716868/dynamicPortIndexExample.png)
+![0 Index Example](https://github.com/CoffeeVampir3/Graphify/blob/fb5447d2610d3534fcbd3302b21c54e872716868/dynamicPortIndexExample.png)
