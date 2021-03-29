@@ -36,7 +36,7 @@ Here we've defined a [Value Port](https://github.com/CoffeeVampir3/Graphify/wiki
 
 ![port example](https://github.com/CoffeeVampir3/Graphify/blob/688dda17dcfaade1e07bc06c1bd9ccaca3a2ee18/rootPortExample.png)
 
-Ports are how you define what can connect where and how. 
+Ports are how you define what is allowed to connect and how the connections will flow.
 
 Now you can hop in and check out your first graph, simply create an instance of GraphBlueprint by taking advantage of the Create Asset Menu attribute you gave it. Then, double click on the created blueprint asset and your graph will open with it's root node.. It's that simple to get an editable graph, but you probably want more than a root node and no content.
 
