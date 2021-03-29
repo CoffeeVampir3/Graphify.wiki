@@ -1,3 +1,5 @@
+**Tutorials**
+
 * [Quickstart Guide](https://github.com/CoffeeVampir3/Graphify/wiki/Quickstart-Guide)
 
 **Usage Examples**
