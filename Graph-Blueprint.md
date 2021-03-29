@@ -1,6 +1,6 @@
 `GraphBlueprint : ScriptableObject`
 
-[Graph BlueprintAPI](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Graph-Blueprint)
+[Graph Blueprint API](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Graph-Blueprint)
 
 ## Graph Blueprint
 
