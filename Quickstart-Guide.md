@@ -1,20 +1,20 @@
 If at any point you're confused about what in tarnation is going on around here, you can reference the more specific documentation here in the wiki.
 
-## Graph Controllers
+## Graph Blueprints
 
-Create a class that derives from GraphController:
+Create a class that derives from GraphBlueprint:
 ```cs
     [CreateAssetMenu]
-    public class TestGraphController : GraphController
+    public class TestGraphBlueprint : GraphBlueprint
     {
     }
 ```
 
 ## Root Nodes
 
-Every graph needs a root node, to give our graph controller a root we must create and register our new root node:
+Every graph needs a root node, to give our blueprint a root we must create and register our new root node:
 ```cs
-    [RegisterTo(typeof(TestGraphController))]
+    [RegisterTo(typeof(TestGraphBlueprint))]
     public class RootTester : RuntimeNode, RootNode
     {
     }
@@ -24,7 +24,7 @@ You'll also want the root node to have a port so it can connect to something.
 
 Add a port to the root node:
 ```cs
-    [RegisterTo(typeof(TestGraphController))]
+    [RegisterTo(typeof(TestGraphBlueprint))]
     public class RootTester : RuntimeNode, RootNode
     {
         [Out, SerializeField]
@@ -34,13 +34,13 @@ Add a port to the root node:
 
 All ports are defined as a ValuePort<T>, in our case this is an Any which means it can connect to any type of port.
 
-Now you can hop in and check out your first graph, simply create an instance of GraphController by taking advantage of the Create Asset Menu attribute you gave it. Then, double click on the graph controller and your graph will open with it's root node.. It's that simple to get an editable graph, but you probably want more than a root node and no content.
+Now you can hop in and check out your first graph, simply create an instance of GraphBlueprint by taking advantage of the Create Asset Menu attribute you gave it. Then, double click on the created blueprint asset and your graph will open with it's root node.. It's that simple to get an editable graph, but you probably want more than a root node and no content.
 
 ## More About Nodes
 
 Now to add something we can connect to, we'll make another node, this time one we can create in the graph:
 ```cs
-    [RegisterTo(typeof(TestGraphController), "My Second Node")]
+    [RegisterTo(typeof(TestGraphBlueprint), "My Second Node")]
     public class MySecondNode : RuntimeNode
     {
         //These port options are: "Show Backing Value?", "Port Capacity" and default to false/single if none are selected.
@@ -54,14 +54,14 @@ Now to add something we can connect to, we'll make another node, this time one w
 Viola! Now you can head into your graph and right-click anywhere in the world, you'll see in the dropdown menu options a "Create Node", click that and it'll pull up a search menu where you can find your node which you've named "My Second Node". You can give nodes a more detailed path, for example:
 
 ```cs
-    [RegisterTo(typeof(TestGraphController), "Dialogue Nodes/My Second Node")]
+    [RegisterTo(typeof(TestGraphBlueprint), "Dialogue Nodes/My Second Node")]
 ```
 
 Will create a new category called "Dialogue Nodes" which your "My Second Node" will now belong to.
 
 Now you know how to make nodes and ports! Next, how do you make the graph do something? Lets extend your root node by overriding it's OnEvaluate function:
 ```cs
-    [RegisterTo(typeof(TestGraphController))]
+    [RegisterTo(typeof(TestGraphBlueprint))]
     public class RootTester : RuntimeNode, RootNode
     {
         [Out, SerializeField]
@@ -75,9 +75,9 @@ Now you know how to make nodes and ports! Next, how do you make the graph do som
     }
 ```
 
-Now when your root node gets evaluated, if it's linked to anything, it'll return the first node it's linked to. Returning null will tell the executor to stop running. Similarly, we can extend our "My Second Node" with some functionality as well:
+Now when your root node gets evaluated, if it's linked to anything, it'll return the first node it's linked to. Returning null will tell the evaluator to stop running. Similarly, we can extend our "My Second Node" with some functionality as well:
 ```cs
-    [RegisterTo(typeof(TestGraphController), "Wow/Node")]
+    [RegisterTo(typeof(TestGraphBlueprint), "Wow/Node")]
     public class MySecondNode : RuntimeNode
     {
         [In(false, Capacity.Multi), SerializeField]
@@ -89,7 +89,7 @@ Now when your root node gets evaluated, if it's linked to anything, it'll return
         {
             foreach (var link in stringInput.Links)
             {
-                if (link.TryGetValue<string>(out var value))
+                if (stringInput.TryGetValue(link , out var value))
                 {
                     Debug.Log("Value of link: " + value);
                 }
@@ -127,4 +127,4 @@ To execute a graph, you use the `GraphEvaluator` class:
     }
 ```
 
-Make sure to drag your GraphController into the executor, this will make the evaluator try to evaluate one step of your graph every two seconds. Give it a try!
+Make sure to drag your GraphBlueprint into the executor, this will make the evaluator try to evaluate one step of your graph every two seconds. Give it a try!
