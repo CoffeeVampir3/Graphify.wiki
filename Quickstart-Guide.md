@@ -55,6 +55,8 @@ Now to add something we can connect to, we'll make another [Runtime Node](https:
     }
 ```
 
+![example](https://github.com/CoffeeVampir3/Graphify/blob/3788cb71dc0d18e910b2b91bb96416283d199b24/secondNodeExample.png)
+
 Viola! Now you can head into your graph and right-click anywhere in the world, you'll see in the dropdown menu options a "Create Node", click that and it'll pull up a search menu where you can find your node which you've named "My Second Node". You can give nodes a more detailed path, for example:
 
 ```cs
