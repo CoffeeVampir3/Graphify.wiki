@@ -18,6 +18,7 @@
 * [Value Port](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Value-Port)
 * [Links](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Links)
 * [Any Type](https://github.com/CoffeeVampir3/Graphify/wiki/The-%22Any%22-Class)
+* [Virtual Graphs](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Virtual-Graph)
 * Attributes
 * * [[In] and [Out]](https://github.com/CoffeeVampir3/Graphify/wiki/%5BIn%5D-and-%5BOut%5D)
 * * [[RegisterTo]](https://github.com/CoffeeVampir3/Graphify/wiki/%5BRegisterTo%5D)
