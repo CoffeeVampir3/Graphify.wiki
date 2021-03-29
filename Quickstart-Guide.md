@@ -32,7 +32,7 @@ Add a port to the root node:
     }
 ```
 
-Here we've defined a [Value Port](https://github.com/CoffeeVampir3/Graphify/wiki/Value-Ports) in our case this is an [Any](https://github.com/CoffeeVampir3/Graphify/wiki/The-Any-Class) which means it can connect to any type of port.
+Here we've defined a [Value Port](https://github.com/CoffeeVampir3/Graphify/wiki/Value-Ports) in our case this is an [Any](https://github.com/CoffeeVampir3/Graphify/wiki/The-%22Any%22-Class) which means it can connect to any type of port.
 
 Now you can hop in and check out your first graph, simply create an instance of GraphBlueprint by taking advantage of the Create Asset Menu attribute you gave it. Then, double click on the created blueprint asset and your graph will open with it's root node.. It's that simple to get an editable graph, but you probably want more than a root node and no content.
 
