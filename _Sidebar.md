@@ -20,3 +20,5 @@
 * Attributes
 * * [[In] and [Out]](https://github.com/CoffeeVampir3/Graphify/wiki/%5BIn%5D-and-%5BOut%5D)
 * * [[RegisterTo]](https://github.com/CoffeeVampir3/Graphify/wiki/%5BRegisterTo%5D)
+* Views
+* * [Custom Node Views](https://github.com/CoffeeVampir3/Graphify/wiki/(Advanced)-Custom-Node-Views)
