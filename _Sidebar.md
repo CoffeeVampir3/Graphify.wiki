@@ -25,12 +25,12 @@
 * * [Base Port](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Base-Ports)
 * * [Value Port](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Value-Port)
 * * [Dynamic Value Ports](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Dynamic-Port-API)
-Attributes
+* Attributes
 * * [[In] and [Out]](https://github.com/CoffeeVampir3/Graphify/wiki/%5BIn%5D-and-%5BOut%5D)
 * * [[RegisterTo]](https://github.com/CoffeeVampir3/Graphify/wiki/%5BRegisterTo%5D)
-Views
+* Views
 * * [Custom Node Views](https://github.com/CoffeeVampir3/Graphify/wiki/(Advanced)-Custom-Node-Views)
 * * [Stack Nodes](https://github.com/CoffeeVampir3/Graphify/wiki/(Advanced)-Stack-Nodes)
-Advanced
+* Advanced
 * * [Virtualization](https://github.com/CoffeeVampir3/Graphify/wiki/Low-Level-Virtualization-Details)
 * * [Assembly Def Structure](https://github.com/CoffeeVampir3/Graphify/wiki/ASMdef-Structure)
