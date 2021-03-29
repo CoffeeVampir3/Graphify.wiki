@@ -22,3 +22,4 @@
 * * [[RegisterTo]](https://github.com/CoffeeVampir3/Graphify/wiki/%5BRegisterTo%5D)
 * Views
 * * [Custom Node Views](https://github.com/CoffeeVampir3/Graphify/wiki/(Advanced)-Custom-Node-Views)
+* * [Stack Nodes](https://github.com/CoffeeVampir3/Graphify/wiki/(Advanced)-Stack-Nodes)
