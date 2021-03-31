@@ -85,6 +85,8 @@ public class DialogueNode : RuntimeNode
     public DynamicValuePort<string> stringOut = new DynamicValuePort<string>();
 ```
 
+![example](https://github.com/CoffeeVampir3/Graphify/blob/5e885053f1685f47b58a389f36b7f0d2bc5e8f77/dynamicNodeExample.png)
+
 Static Data is very easily added to nodes, the Auto Layout feature automagically try to create an inspector for any serializable type you define on a node. For example:
 
 ```cs
@@ -99,8 +101,10 @@ public class DialogueNode : RuntimeNode
     public string testDialogue = "";
 ```
 
+![example](https://github.com/CoffeeVampir3/Graphify/blob/5e885053f1685f47b58a389f36b7f0d2bc5e8f77/dataExample.png)
 
-A very important note is that runtime nodes are shared between graph instances. What does that mean? If you have a graph blueprint which is shared by multiple Graph Evaluator, you should use the contextId passed into OnEvaluate to store your context-sensitive node data in a `Dictionary` or some type of lookup. Here's an example of what that would look like:
+
+A very important note is that runtime nodes are shared between graph instances. What does that mean? If you have a graph blueprint which is shared by multiple Graph Evaluator, you should use the contextId passed into OnEvaluate to store your context-sensitive node data in a `Dictionary` or some type of lookup. Using fields on the node is not safe if the graph is going to be shared by more than one thing. To be more concrete, this local data should be immutable if it's being shared between multiple virtual graphs, and mutable data should be stored in a way each item can reference individually.
 
 ```cs
     [RegisterTo(typeof(DialogueGraphBlueprint), "Dialogue Node")]
