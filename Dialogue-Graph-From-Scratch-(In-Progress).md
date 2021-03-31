@@ -1,0 +1,1 @@
+This tutorial is going to show you how to create a basic dialogue graph with branching options. The goal here is to demonstrate how to use Graphify, the code will be as concise as possible for the sake of illustration.
