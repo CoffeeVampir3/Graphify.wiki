@@ -102,3 +102,4 @@ Let's create a class to define choices:
 Here, we've defined a button prefab which we'll use as a prototype to create our choice-buttons from. Additionally, we have a parent transform which is what object we're going to parent the buttons onto. There's also a canvas group, whatever you set as the transform parent should also be given a canvas group for this to work. Here's a screenshot of how I've setup my choicer:
 
 ![choicer](https://github.com/CoffeeVampir3/Graphify/blob/e62e05fb637b4095f582167d95c40f24167eb707/choicedSetup.png)
+![choicer hierarchy](https://github.com/CoffeeVampir3/Graphify/blob/e037c0fbe41c40f0d59a5059dd65a2f7e37369b8/choicerHierarchy.png)
