@@ -71,7 +71,34 @@ All Runtime Nodes should implement an OnEvaluate function. This is called when t
 
 The comments should give you a pretty good hint, but lets break it down. `stringInput.IsLinked()` this will be true if stringInput has any valid links.  Similarly, `link.TryGetValue<string>(out var value)` returns true if the link has a valid connection value which is a string, and if it does it out's it as `value` which we then `Debug.Log`. Cool!
 
-Next, we need to move to a different node in the graph, so we check if the output port is connected, just like we did for the input. If it's connected, we simply return a random link's node. Super easy. And with that, you understand Runtime Nodes!
+Next, we need to move to a different node in the graph, so we check if the output port is connected, just like we did for the input. If it's connected, we simply return a random link's node.
+
+Value Ports aren't the only kind of port you can define, here's how you would create a dynamic value port which can create as many ports as you want:
+
+```cs
+[RegisterTo(typeof(DialogueGraphBlueprint), "Dialogue Node")]
+public class DialogueNode : RuntimeNode
+{
+    [In(Capacity.Multi), SerializeField] 
+    public ValuePort<string> stringIn = new ValuePort<string>();
+    [Out(Capacity.Single), SerializeField] 
+    public DynamicValuePort<string> stringOut = new DynamicValuePort<string>();
+```
+
+Static Data is very easily added to nodes, the Auto Layout feature automagically try to create an inspector for any serializable type you define on a node. For example:
+
+``cs
+[RegisterTo(typeof(DialogueGraphBlueprint), "Dialogue Node")]
+public class DialogueNode : RuntimeNode
+{
+    [In(Capacity.Multi), SerializeField] 
+    public ValuePort<string> stringIn = new ValuePort<string>();
+    [Out(Capacity.Single), SerializeField] 
+    public DynamicValuePort<string> stringOut = new DynamicValuePort<string>();
+    [SerializeField]
+    public string testDialogue = "";
+```
+
 
 A very important note is that runtime nodes are shared between graph instances. What does that mean? If you have a graph blueprint which is shared by multiple Graph Evaluator, you should use the contextId passed into OnEvaluate to store your context-sensitive node data in a `Dictionary` or some type of lookup. Here's an example of what that would look like:
 
