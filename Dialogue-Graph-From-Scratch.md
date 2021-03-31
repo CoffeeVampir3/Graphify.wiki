@@ -1,4 +1,4 @@
-This tutorial is going to show you how to create a basic dialogue graph with branching options. The goal here is to demonstrate how to use Graphify, the code will be as concise as possible for the sake of illustration. Here's what we're going to be working toward in this tutorial:
+This tutorial is going to show you how to create a basic dialogue graph with branching options. The goal here is to demonstrate how to use Graphify, the code will be as concise as possible for the sake of illustration. You can find the files used for this example here: [Dialouge Graph Example](https://github.com/CoffeeVampir3/Graphify/tree/examples/Dialogue%20Graph%20Example) Here's what we're going to be working toward in this tutorial:
 
 ![example](https://github.com/CoffeeVampir3/Graphify/blob/51e674847135ccbec34305d3c63f1b9da723dd8d/completeDialogueGraphExample.png)
 
@@ -56,7 +56,7 @@ public class DialogueNode : RuntimeNode
 
 Here you can see we've created a node with a dynamic value output port, meaning we can have as many outputs as we want. This will be very handy. Additionally, we've defined some data we can use with `testDialogue`, the graph will automatically layout this node and we can use this as the graph's output dialogue!
 
-Believe it or not, this simple skeleton is all we need on the graph side of things for now, we'll extend the features of DialogueNode to actually do something in a moment, but first we're going to construct a very quick and dirty dialogue system. If you're confused how to setup this system, you can take a look at the provided examples in the `examples` branch of this repo.
+Believe it or not, this simple skeleton is all we need on the graph side of things for now, we'll extend the features of DialogueNode to actually do something in a moment, but first we're going to construct a very quick and dirty dialogue system. If you're confused how to setup this system, you can take a look at the provided examples in the `examples` branch of this repo, [Dialouge Graph Example](https://github.com/CoffeeVampir3/Graphify/tree/examples/Dialogue%20Graph%20Example)
 
 Let's create a class to define choices:
 ```cs
