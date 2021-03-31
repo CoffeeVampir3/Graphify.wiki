@@ -304,6 +304,6 @@ Finally, we need a way to test this graph, remember you can open the graph and s
 
 Now just add this to the scene, setup it's parameters and play with the graph!
 
-That's it, now you can create your dialogue graph and edit it in real time. Adding a few bells and whistles (Like waiting for the text to be fully displayed, awaiting user input before proceeding, etc) and you've got a completely working editable-in-real-time dialogue graph.
+That's it, now you can create your dialogue graph and edit it in real time. Adding a few bells and whistles (Like waiting for the text to be fully displayed, awaiting user input before proceeding, etc) and you've got a completely working editable-in-real-time dialogue graph. Here's an in game screenshot of our beautiful system as it's being tracked in real time:
 
 ![graph in action](https://github.com/CoffeeVampir3/Graphify/blob/a7689e78e40308e07e2410c3b888fbb9fc0a5bd6/graphInAction.png)
