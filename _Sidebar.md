@@ -1,6 +1,7 @@
 **Tutorials**
 
 * [Quickstart Guide](https://github.com/CoffeeVampir3/Graphify/wiki/Quickstart-Guide)
+* [Dialogue Graph from Scratch](https://github.com/CoffeeVampir3/Graphify/wiki/Dialogue-Graph-From-Scratch)
 
 **Usage Examples**
 
