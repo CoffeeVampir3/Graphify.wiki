@@ -73,6 +73,8 @@ The comments should give you a pretty good hint, but lets break it down. `string
 
 Next, we need to move to a different node in the graph, so we check if the output port is connected, just like we did for the input. If it's connected, we simply return a random link's node.
 
+## Auto Layout and Etc
+
 Value Ports aren't the only kind of port you can define, here's how you would create a dynamic value port which can create as many ports as you want:
 
 ```cs
