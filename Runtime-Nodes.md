@@ -87,7 +87,7 @@ public class DialogueNode : RuntimeNode
 
 Static Data is very easily added to nodes, the Auto Layout feature automagically try to create an inspector for any serializable type you define on a node. For example:
 
-``cs
+```cs
 [RegisterTo(typeof(DialogueGraphBlueprint), "Dialogue Node")]
 public class DialogueNode : RuntimeNode
 {
