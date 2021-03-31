@@ -53,3 +53,52 @@ public class DialogueNode : RuntimeNode
 ```
 
 ![dynamicExample](https://github.com/CoffeeVampir3/Graphify/blob/images/dataExample.png)
+
+Here you can see we've created a node with a dynamic value output port, meaning we can have as many outputs as we want. This will be very handy. Additionally, we've defined some data we can use with `testDialogue`, the graph will automatically layout this node and we can use this as the graph's output dialogue!
+
+Believe it or not, this simple skeleton is all we need on the graph side of things for now, we'll extend the features of DialogueNode to actually do something in a moment, but first we're going to construct a very quick and dirty dialogue system.
+
+Let's create a class to define choices:
+```cs
+    public class Choicer : MonoBehaviour
+    {
+        public Button choiceButton;
+        public Transform layoutParent;
+        public CanvasGroup CanvasGroup;
+        private readonly List<Button> choiceButtons = new List<Button>();
+
+        public void ClearChoices()
+        {
+            for (int i = choiceButtons.Count-1; i >= 0; i--)
+            {
+                Destroy(choiceButtons[i].gameObject);
+            }
+            choiceButtons.Clear();
+        }
+
+        public void Show()
+        {
+            CanvasGroup.alpha = 1;
+        }
+        
+        public void Hide()
+        {
+            CanvasGroup.alpha = 0;
+        }
+        
+        public void CreateChoice(string choiceText, int choiceIndex, Action onChooose)
+        {
+            var item = Instantiate(choiceButton, layoutParent);
+            var text = item.GetComponentInChildren<TMP_Text>();
+            text.text = choiceText;
+            choiceButtons.Add(item);
+            item.name = choiceIndex.ToString();
+            item.onClick.AddListener(new UnityAction(onChooose));
+            item.gameObject.SetActive(true);
+        }
+    }
+```
+
+Here, we've defined a button prefab which we'll use as a prototype to create our choice-buttons from. Additionally, we have a parent transform which is what object we're going to parent the buttons onto. There's also a canvas group, whatever you set as the transform parent should also be given a canvas group for this to work. Here's a screenshot of how I've setup my choicer:
+
+![choicer](https://github.com/CoffeeVampir3/Graphify/blob/e62e05fb637b4095f582167d95c40f24167eb707/choicedSetup.png)
