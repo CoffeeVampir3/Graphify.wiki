@@ -262,8 +262,8 @@ public class DialogueNode : RuntimeNode
 
             return this;
         }
-        Dialogue.ClearChoices();
 
+        Dialogue.ClearChoices();
         Dialogue.SendText(testDialogue);
         foreach (var link in stringOut.Links)
         {
@@ -276,3 +276,32 @@ public class DialogueNode : RuntimeNode
         return this;
     }
 ```
+
+Finally, we need a way to test this graph, remember you can open the graph and see where in the graph your program is in real time by setting the `GraphEvaluator`'s `Should Link Editor` to true in the inspector.
+
+```cs
+    public class GraphTester : MonoBehaviour
+    {
+        public GraphEvaluator executor;
+        
+        private void Start()
+        {
+            executor.Initialize();
+        }
+
+        private float lastTime = 0f;
+        private void Update()
+        {
+            if (Dialogue.AwaitingInput)
+                return;
+
+            if ((Time.unscaledTime - lastTime < 0.50f)) return;
+            executor.Step();
+            lastTime = Time.unscaledTime;
+        }
+    }
+```
+
+Now just add this to the scene, setup it's parameters and play with the graph!
+
+That's it, now you can create your dialogue graph and edit it in real time. Adding a few bells and whistles (Like waiting for the text to be fully displayed, awaiting user input before proceeding, etc) and you've got a completely working editable-in-real-time dialogue graph.
