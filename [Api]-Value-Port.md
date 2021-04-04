@@ -48,7 +48,7 @@ if (component.TryGetCovariant<Component>(component.FirstLink(), out var comp))
 //...
 }
 ```
-Because we know TestComponent is covariant to Component, we can use this to get the value of the distant end port and cast it to the type we expect. If this turned out to not be covariant, or no value was found, this will return false.
+Because we know TestComponent is covariant to Component, we can use this to get the value of the distant end port and cast it to the type we expect. If the stored value was not a TestComponent (Or something deriving from TestComponent), or no value was found, this will return false.
 
 ## Link Shorthands
 
