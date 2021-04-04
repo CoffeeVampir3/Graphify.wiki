@@ -24,7 +24,29 @@ Tries to get the value of the given link, this will automatically infer the conn
 public bool TryGetValueAs<SomeType>(Link link, out SomeType value);
 ```
 
-Tries to get the value of the given link as \<SomeType\>.
+If you know the distant end port is of type <SomeType> you can use this to get it's value.
+
+```cs
+public bool TryGetCovariant<SomeType>(Link link, out T value);
+```
+
+If you know the port that this is connected to is covariant with this one, meaning this port is a more specific type (Inherits from) than the distant end port type, you can use this to try getting the value as a covariant type. For example:
+
+```cs
+//Distant port
+[Out(ConnectionRules.Inherited)] 
+public ValuePort<Component> component = new();
+
+//Local port
+[In(ConnectionRules.Inherited)]
+public ValuePort<TestComponent> component = new();
+
+if (component.TryGetCovariant<Component>(component.FirstLink(), out var comp))
+{
+//...
+}
+```
+Because we know TestComponent is covariant to Component, we can use this to get the value of the distant end port and cast it to the type we expect. If this turned out to not be covariant, or no value was found, this will return false.
 
 ```cs
 public bool IsLinked()
