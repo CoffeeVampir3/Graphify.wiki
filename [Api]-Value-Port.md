@@ -26,6 +26,8 @@ public bool TryGetValueAs<SomeType>(Link link, out SomeType value);
 
 If you know the distant end port is of type <SomeType> you can use this to get it's value.
 
+## Shorthand Covariant Conversion
+
 ```cs
 public bool TryGetCovariant<SomeType>(Link link, out T value);
 ```
@@ -48,6 +50,8 @@ if (component.TryGetCovariant<Component>(component.FirstLink(), out var comp))
 ```
 Because we know TestComponent is covariant to Component, we can use this to get the value of the distant end port and cast it to the type we expect. If this turned out to not be covariant, or no value was found, this will return false.
 
+## Link Shorthands
+
 ```cs
 public bool IsLinked()
 {
@@ -61,6 +65,7 @@ public bool HasMultipleLinks()
 {
     return links.Count > 1;
 }
+
 ```
 Does your port have more than one link?
 
@@ -72,6 +77,8 @@ public Link FirstLink();
 ```
 
 These are shorthand functions for `links[0].Node` etc. Best practices would say if a port has `Capacity.Single` you should use these methods, if it's a multi-port I would advise against using these. Note that FirstValue will return `default` if there's no valid value to get, so using TryGetFirstValue is recommended.
+
+## Value Controlls
 
 ```cs
 public T LocalValue
