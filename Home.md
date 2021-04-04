@@ -8,5 +8,3 @@ Welcome to Graphify! In this wiki you will find all the accompanying documentati
 * [Graph Evaluator](https://github.com/CoffeeVampir3/Graphify/wiki/Graph-Evaluator)
 
 You can also check out the rest of the Wiki pages for more cool stuff and info!
-
-Some compatability notes, due to how unity has handled the UITK package rollout, there's effectively no way to use this software pre-2020 LTS. This is because the integrated UITK package included in 2020+ differs too much from the preview package that past versions use.
