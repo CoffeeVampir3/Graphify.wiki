@@ -27,26 +27,29 @@ public static bool Query<T>(string queryKey, out T item)
 
 For example:
 ```cs
-        protected override RuntimeNode OnEvaluate(int graphId)
-        {
-            if (!Blackboards.Local.TryGetValue("target", out var target))
-            {
-                Debug.LogError("Attempted to run command + " + this.name + " but had no target!");
-                return null;
-            }
-            rootOut.LocalValue = target as GameObject;
-            return rootOut.FirstNode();
-        }
+protected override RuntimeNode OnEvaluate(int graphId)
+{
+    if (!Blackboards.Local.TryGetValue(CommandBlueprint.targetId, out var target))
+    {
+        Debug.LogError("Attempted to run command + " + this.name + " but had no target!");
+        return null;
+    }
+    rootOut.LocalValue = target as GameObject;
+    return rootOut.FirstNode();
+}
 ```
 
 Query will query every blackboard in the pool and will return the first matching key.
 
 You can initialize a blackboard in the Graph Evaluator initializer:
 ```cs
-            evaluator.Initialize(() =>
-            {
-                Blackboards.Local[CommandBlueprint.targetId] = target;
-            });
+public void Start()
+{
+    evaluator.Initialize(() =>
+    {
+        Blackboards.Local[CommandBlueprint.targetId] = target;
+    });
+}
 ```
 
 Calling the static `Blackboards` outside of this initializer or a runtime node will produce undefined results.
