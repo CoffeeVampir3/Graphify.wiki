@@ -52,4 +52,4 @@ public void Start()
 }
 ```
 
-Calling the static `Blackboards` outside of this initializer or a runtime node will produce undefined results.
+Calling the static `Blackboards` outside of this initializer or a runtime node's `OnEvaluate` will produce undefined results.
