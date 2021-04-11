@@ -36,7 +36,7 @@ public RuntimeNode Step()
 }
 ```
 
-Steps the graph forward one step and returns the node it's going to evaluate next. If there's no next node, it will pop the top of the Context stack.
+Steps the graph forward one step and returns the node it's going to evaluate next. If there's no next node, it will pop the top of the [Context](https://github.com/CoffeeVampir3/Graphify/wiki/Context-API) stack, and will only return null once theirs no next node and nothing on top of the context.
 
 ```cs
 public RuntimeNode Current => currentNode;
