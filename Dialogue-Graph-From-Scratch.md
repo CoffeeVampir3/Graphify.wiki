@@ -22,7 +22,7 @@ Very simple. Not much to talk about is their? Next, we'll define a nice simple r
         [Out] 
         public ValuePort<Any> rootOut = new ValuePort<Any>();
 
-        protected override RuntimeNode OnEvaluate(int graphId)
+        protected override RuntimeNode OnEvaluate(Context evContext)
         {
             return rootOut.FirstNode();
         }
@@ -45,7 +45,7 @@ public class DialogueNode : RuntimeNode
     [SerializeField]
     public string testDialogue = "";
 
-    protected override RuntimeNode OnEvaluate(int graphId)
+    protected override RuntimeNode OnEvaluate(Context evContext)
     {
         return null
     }
@@ -163,7 +163,7 @@ Note that I've disabled the choice button, you can also just use a prefab like a
 Now, setup the scene with the choicer all set up, and add this dialogue system game object to something and set it's components up. Shouldn't be much hastle. Okay, I'm not going into any detail with this the code because it's extremely simple and I trust you can figure out what it's doing. The important bit is how we're going to hook this into our dialogue node, we've going to focus only on the `OnEvaluate` function, because it's the only thing changing here:
 
 ```cs
-    protected override RuntimeNode OnEvaluate(int graphId)
+    protected override RuntimeNode OnEvaluate(Context evContext)
     {
         if (!stringOut.IsLinked())
         {
@@ -234,7 +234,7 @@ public class DialogueNode : RuntimeNode
     [SerializeField]
     public string testDialogue = "";
 
-    protected override RuntimeNode OnEvaluate(int graphId)
+    protected override RuntimeNode OnEvaluate(Context evContext)
     {
         if (!stringOut.IsLinked())
         {
