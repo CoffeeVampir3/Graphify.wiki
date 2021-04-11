@@ -106,4 +106,4 @@ public class DialogueNode : RuntimeNode
 ![example](https://github.com/CoffeeVampir3/Graphify/blob/5e885053f1685f47b58a389f36b7f0d2bc5e8f77/dataExample.png)
 
 
-A very important note is that runtime nodes are shared between graph instances. What does that mean? If you have a graph blueprint which is shared by multiple Graph Evaluators, and you want shared data for each local graph, you should use the [Blackboard](https://github.com/CoffeeVampir3/Graphify/wiki/Blackboard-API) system.
+A very important note is that runtime nodes are shared between graph instances. What does that mean? If you have a graph blueprint which is shared by multiple Graph Evaluators, and you want mutable data for each local graph instance, you should use the [Blackboard](https://github.com/CoffeeVampir3/Graphify/wiki/Blackboard-API) system.
