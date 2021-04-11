@@ -21,6 +21,7 @@
 * * [Runtime Node](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Runtime-Node)
 * * [Graph Evaluator](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Graph-Evaluator)
 * * [Links](https://github.com/CoffeeVampir3/Graphify/wiki/%5BApi%5D-Links)
+* * [Context](https://github.com/CoffeeVampir3/Graphify/wiki/Context-API)
 * * [Any Type](https://github.com/CoffeeVampir3/Graphify/wiki/The-%22Any%22-Class)
 * Blackboards 
 * * [Blackboard](https://github.com/CoffeeVampir3/Graphify/wiki/Blackboard-API)
