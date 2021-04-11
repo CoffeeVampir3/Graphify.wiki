@@ -14,14 +14,17 @@ public GraphBlueprint graphBlueprint;
 This is designed to be easily used by dragging and dropping the any graph blueprint reference in, but hey do what makes you happy.
 
 ```cs
-public void Initialize()
+public void Initialize(Action blackboardInitialization = null)
 {
     virtualizedGraph = graphBlueprint.CreateVirtualGraph();
+    rootContext = new Context(graphBlueprint.rootNode, virtualizedGraph);
     Reset();
+    Blackboards.virtGraph = virtualizedGraph;
+    blackboardInitialization?.Invoke();
 }
 ```
 
-Initializes this Evaluator, as you can see, this creates a virtual graph which the evaluator will use from this point forward. You can not evaluate anything without first using Initialize.
+Initializes this Evaluator, as you can see, this creates a virtual graph which the evaluator will use from this point forward. If you try calling evaluate without first having Initialized you will get a null reference exception. You can see that the initialization allows you to initilaize the blackboard data as well, see
 
 ```cs
 public virtual RuntimeNode Step()
