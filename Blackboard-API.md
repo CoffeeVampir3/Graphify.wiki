@@ -41,7 +41,7 @@ protected override RuntimeNode OnEvaluate(int graphId)
 
 Query will query every blackboard in the pool and will return the first matching key.
 
-You can initialize a blackboard in the Graph Evaluator initializer:
+You can initialize any graph's local blackboard in the Graph Evaluator initializer. This will configure that Virtual Graph's copy of the local blackboard.
 ```cs
 public void Start()
 {
