@@ -19,28 +19,17 @@ return valuePort.TryGetValue(CurrentGraphIndex, link, out value);
 
 This is the code that actually returns the value of a link, you can see it's using a dictionary lookup into what is the current Virtual Graph ID index. That index is set when a node starts being evaluated:
 ```cs
-internal RuntimeNode Evaluate(int graphIndex)
+internal virtual RuntimeNode Evaluate(Context evContext)
 {
+    int graphId = evContext.virtGraph.virtualId;
     //Make sure we're looking up the right graph index when we lookup our port values.
-    BasePort.CurrentGraphIndex = graphIndex;
-    return OnEvaluate(graphIndex);
+    BasePort.CurrentGraphIndex = graphId;
+    Blackboards.virtGraph = evContext.virtGraph;
+    return OnEvaluate(evContext);
 }
 ```
 
-As you can see, this is where the contextId that gets passed into `OnEvaluate` comes from. Because of this system, there's no guarentee variables on the RuntimeNode's themselves will be what you expected, you can use the same contextId passed into OnEvaluate then store your own context-sensitive data using a dictionary,
-
-```cs
-private Dictionary<int, string> someContext = new Dictionary<int, string>();
-protected override RuntimeNode OnEvaluate(int contextId)
-{
-    if (!outInt.IsLinked())
-        return null;
-
-    someContext[contextId] = "Wow, that's contextual!";
-//...
-```
-
-You can also use the context ID to reset links:
+Here you can see `BasePort.CurrentGraphIndex` and `Blackboards.virtGraph` are set based on the current context, which contains information about the current virtual graph being executed. (Incidentally, this is why accessing blackboards outside `OnEvaluate` or the evaluator's `Initialization` are undefined behaviour.) The principle benefit this allows for is a much simpler API.
 
 ```cs
 link.Reset(contextId);
