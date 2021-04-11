@@ -24,7 +24,7 @@ public void Initialize(Action blackboardInitialization = null)
 }
 ```
 
-Initializes this Evaluator, as you can see, this creates a virtual graph which the evaluator will use from this point forward. If you try calling evaluate without first having Initialized you will get a null reference exception. You can see that the initialization allows you to initilaize the blackboard data as well, see
+Initializes this Evaluator, as you can see, this creates a virtual graph which the evaluator will use from this point forward. If you try calling evaluate without first having Initialized you will get a null reference exception. You can see that the initialization allows you to initilaize the blackboard data as well, see [Blackboards](https://github.com/CoffeeVampir3/Graphify/wiki/Blackboard-API)
 
 ```cs
 public virtual RuntimeNode Step()
