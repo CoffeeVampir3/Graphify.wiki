@@ -79,7 +79,7 @@ Now you know how to make nodes and ports! Next, how do you make the graph do som
         [Out, SerializeField]
         public ValuePort<Any> rootPort = new ValuePort<Any>();
 
-        protected override RuntimeNode OnEvaluate(int contextId)
+        protected override RuntimeNode OnEvaluate(Context evContext)
         {
             if (!rootPort.IsLinked()) return null;
             return rootPort.FirstNode();
@@ -88,6 +88,7 @@ Now you know how to make nodes and ports! Next, how do you make the graph do som
 ```
 
 Now when your root node gets evaluated, if it's linked to anything, it'll return the first node it's linked to. Returning null will tell the evaluator to stop running. Similarly, we can extend our "My Second Node" with some functionality as well:
+
 ```cs
     [RegisterTo(typeof(TestGraphBlueprint), "Wow/Node")]
     public class MySecondNode : RuntimeNode
@@ -97,7 +98,7 @@ Now when your root node gets evaluated, if it's linked to anything, it'll return
         [Out(true, Capacity.Multi), SerializeField]
         public ValuePort<string> stringOutput = new ValuePort<string>();
 
-        protected override RuntimeNode OnEvaluate(int contextId)
+        protected override RuntimeNode OnEvaluate(Context evContext)
         {
             foreach (var link in stringInput.Links)
             {
