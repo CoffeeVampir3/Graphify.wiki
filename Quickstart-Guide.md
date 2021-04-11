@@ -15,7 +15,7 @@ Create a class that derives from [Graph Blueprint](https://github.com/CoffeeVamp
 Every graph needs a [Root Node](https://github.com/CoffeeVampir3/Graphify/wiki/Root-Nodes-and-About-Them), to give our blueprint a root we must create and register our new root node:
 ```cs
     [RegisterTo(typeof(TestGraphBlueprint))]
-    public class RootTester : RuntimeNode, RootNode
+    public class RootTester : RuntimeNode, IRootNode
     {
     }
 ```
@@ -25,7 +25,7 @@ You'll also want the root node to have a port so it can connect to something.
 Add a port to the root node:
 ```cs
     [RegisterTo(typeof(TestGraphBlueprint))]
-    public class RootTester : RuntimeNode, RootNode
+    public class RootTester : RuntimeNode, IRootNode
     {
         [Out, SerializeField]
         public ValuePort<Any> rootPort = new ValuePort<Any>();
@@ -74,7 +74,7 @@ Will create a new category called "Dialogue Nodes" which your "My Second Node" w
 Now you know how to make nodes and ports! Next, how do you make the graph do something? Lets extend your root node by overriding it's OnEvaluate function:
 ```cs
     [RegisterTo(typeof(TestGraphBlueprint))]
-    public class RootTester : RuntimeNode, RootNode
+    public class RootTester : RuntimeNode, IRootNode
     {
         [Out, SerializeField]
         public ValuePort<Any> rootPort = new ValuePort<Any>();
