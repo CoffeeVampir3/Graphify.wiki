@@ -40,3 +40,4 @@
 **Advanced**
 * [Virtualization](https://github.com/CoffeeVampir3/Graphify/wiki/Low-Level-Virtualization-Details)
 * [Assembly Def Structure](https://github.com/CoffeeVampir3/Graphify/wiki/ASMdef-Structure)
+* [Sub-Graphs]
