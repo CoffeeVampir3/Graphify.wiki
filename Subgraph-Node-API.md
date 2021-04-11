@@ -10,7 +10,8 @@ SubgraphNodes are just like RuntimeNodes, but they have special evaluation seman
 2. You can have any number of nested subgraphs-within-subgraphs
 3. When a subgraph node is visited, the parent node pushes itself to the top of the context and delegates execution to the (copied) child.
 4. Subgraphs are treated as their own standalone instance for change tracking, so you must manually open each subgraph right now to prompt change-tracking to run. The plan is to have the entire graph structure role through changes at the same time, but it's not implemented yet.
-5. Subgraph Node's don't have a drawer (And that might be for the best, because the copy semantics are potentially confusing and there's two different instances with potentially different data, so having data on subgraph nodes is therefore not intuitive.) But, if you want one here's an example
+5. You don't need to treat subgraph nodes in any special way, they act just like normal nodes would, however, a best practice recommendation is keep mutable data out of subgraph nodes, because the child-copy semantics are potentially confusing.
+5. Subgraph Node's don't have a drawer, this is to prevent people putting data on them. But, if you want one, here's an example
 
 ```cs
     [RegisterViewFor(typeof(SubgraphTester))]
