@@ -4,7 +4,7 @@ public class Context
 
 ## Context
 
-The Context is simply a stack that gets passed around by the Graph Evaluator. It's constructed initially by the Graph Evaluator, and the evaluator passes it to each node it executes. The context is a good way to evaluate complex structures like Behaviour Trees, where you often need to return to a previous node.
+The Context is simply a stack that gets passed around by the Graph Evaluator. It's constructed initially by the Graph Evaluator when you call initialize (Each context is unique to the local graph), and the evaluator passes it to each node it executes. The context is a good way to evaluate complex structures like Behaviour Trees, where you often need to return to a previous node.
 
 ```cs
 public int Count()
