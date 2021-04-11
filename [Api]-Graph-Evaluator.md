@@ -27,16 +27,16 @@ public void Initialize(Action blackboardInitialization = null)
 Initializes this Evaluator, as you can see, this creates a virtual graph which the evaluator will use from this point forward. If you try calling evaluate without first having Initialized you will get a null reference exception. You can also setup the initial state of a local blackboard, see [Blackboards](https://github.com/CoffeeVampir3/Graphify/wiki/Blackboard-API)
 
 ```cs
-public virtual RuntimeNode Step()
+public RuntimeNode Step()
 {
 //...
-    nextNode = currentNode.Evaluate(virtualizedGraph.virtualId);
+    nextNode = currentNode.Evaluate(rootContext);
     return nextNode;
 //...
 }
 ```
 
-Steps the graph forward one step and returns the node it's going to evaluate next. If there's no next node, it will return null.
+Steps the graph forward one step and returns the node it's going to evaluate next. If there's no next node, it will pop the top of the Context stack.
 
 ```cs
 public RuntimeNode Current => currentNode;
