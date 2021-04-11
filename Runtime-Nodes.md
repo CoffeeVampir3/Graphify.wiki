@@ -42,7 +42,7 @@ All Runtime Nodes should implement an OnEvaluate function. This is called when t
         [Out(true, Capacity.Multi), SerializeField]
         public ValuePort<string> stringOutput = new ValuePort<string>();
 
-        protected override RuntimeNode OnEvaluate(int contextId)
+        protected override RuntimeNode OnEvaluate(Context evContext)
         {
             if (!stringInput.IsLinked()) 
                 return null; //We have no inputs! Whoops.
@@ -106,38 +106,4 @@ public class DialogueNode : RuntimeNode
 ![example](https://github.com/CoffeeVampir3/Graphify/blob/5e885053f1685f47b58a389f36b7f0d2bc5e8f77/dataExample.png)
 
 
-A very important note is that runtime nodes are shared between graph instances. What does that mean? If you have a graph blueprint which is shared by multiple Graph Evaluator, you should use the contextId passed into OnEvaluate to store your context-sensitive node data in a `Dictionary` or some type of lookup. Using fields on the node is not safe if the graph is going to be shared by more than one thing. To be more concrete, this local data should be immutable if it's being shared between multiple virtual graphs, and mutable data should be stored in a way each item can reference individually.
-
-```cs
-    [RegisterTo(typeof(DialogueGraphBlueprint), "Dialogue Node")]
-    public class DialogueNode : RuntimeNode
-    {
-        [In(false, Capacity.Multi), SerializeField]
-        public ValuePort<string> stringInput = new ValuePort<string>();
-        [Out(true, Capacity.Multi), SerializeField]
-        public ValuePort<string> stringOutput = new ValuePort<string>();
-
-
-        private Dictionary<int, string> exampleContextSensitiveData = new Dictionary<int, string>();
-        protected override RuntimeNode OnEvaluate(int contextId)
-        {
-            if (exampleContextSensitiveData.TryGetValue(contextId, out var lastValue))
-            {
-                Debug.Log(lastValue);
-            }
-
-            exampleContextSensitiveData[contextId] = "new context sensitive value!";
-            foreach (var link in stringInput.Links)
-            {
-                if (stringInput.TryGetValue(link, out var value))
-                {
-                    Debug.Log("Value of link: " + value);
-                }
-            }
-
-            if (!stringOutput.IsLinked()) return this;
-            var index = (Random.Range(0, stringOutput.Links.Count));
-            return stringOutput.Links[index].Node;
-        }
-    }
-```
+A very important note is that runtime nodes are shared between graph instances. What does that mean? If you have a graph blueprint which is shared by multiple Graph Evaluators, and you want to shared data in a local graph, you should use the blackboard system.
