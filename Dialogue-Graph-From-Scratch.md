@@ -17,7 +17,7 @@ Very simple. Not much to talk about is their? Next, we'll define a nice simple r
 
 ```cs
     [RegisterTo(typeof(DialogueBP))]
-    public class DialogueRoot : RuntimeNode, RootNode
+    public class DialogueRoot : RuntimeNode, IRootNode
     {
         [Out] 
         public ValuePort<Any> rootOut = new ValuePort<Any>();
